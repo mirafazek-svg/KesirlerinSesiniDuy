@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayılar, Renkler, Ritimler</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Üst Menü (Header) -->
+    <header class="app-header">
+        <div class="logo">✨ Güzel Konak İHO</div>
+        <nav class="main-nav">
+            <button id="nav-home" class="nav-btn active">Ana Sayfa</button>
+            <button id="nav-lab" class="nav-btn">Ritim Laboratuvarı</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BÖLÜM 1: ANA SAYFA (PROJE TANITIMI) -->
+        <section id="home-view" class="view-section active">
+            <div class="hero">
+                <h1 class="hero-title">Kesirlerin Sesini Duy!</h1>
+                <p class="hero-subtitle">Güzel Konak İHO öğrencileri sordu: <strong>Matematik sadece kağıt üzerinde mi kalmalı?</strong> <br>Kesirleri renkler ve ritimlerle somutlaştırıyoruz, eğlenerek öğreniyoruz!</p>
+                <button id="go-to-lab-btn" class="primary-btn pulse-anim">Laboratuvara Git 🚀</button>
+            </div>
+            
+            <div class="cards-container">
+                <div class="info-card card-blue">
+                    <div class="card-icon">🔢</div>
+                    <h3>Sayılar</h3>
+                    <p>Matematikteki kesirleri tanıyın: 1 Tam, 1/2 Yarım, 1/4 Çeyrek, 1/8 Sekizlik. Uzunlukları keşfedin.</p>
+                </div>
+                <div class="info-card card-green">
+                    <div class="card-icon">🎨</div>
+                    <h3>Renkler</h3>
+                    <p>Görsel Kodlama ile her kesrin bir rengi var. Kesirlerin büyüklüklerini renkli bloklarla zihninizde canlandırın.</p>
+                </div>
+                <div class="info-card card-pink">
+                    <div class="card-icon">🎵</div>
+                    <h3>Ritimler</h3>
+                    <p>İşitsel Öğrenme ile kesirlerin sürelerini dinleyin. Müziğin arkasındaki gizli matematiği hissedin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: RİTİM LABORATUVARI -->
+        <section id="lab-view" class="view-section">
+            <div class="lab-container">
+                
+                <!-- Üst Bilgi Rozetleri -->
+                <div class="stats-badges">
+                    <div class="badge badge-school">🏫 Güzel Konak İHO</div>
+                    <div class="badge badge-total">📊 Toplam Kesir: <span id="stat-total">0</span></div>
+                    <div class="badge badge-count">🎵 Nota Sayısı: <span id="stat-count">0</span></div>
+                </div>
+
+                <!-- Ritim Arenası -->
+                <div class="arena">
+                    <div class="rhythm-display-container" id="rhythm-container">
+                        <div id="rhythm-display" class="rhythm-display">
+                            <!-- Notalar (Bloklar) JS ile Buraya Eklenecek -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Kontrol Paneli -->
+                <div class="control-panel">
+                    <div class="controls-top">
+                        <div class="control-group">
+                            <label for="instrument-select">Enstrüman:</label>
+                            <select id="instrument-select" class="fun-select">
+                                <option value="bardak">🥤 Plastik Bardak</option>
+                                <option value="siklatma">🤌 Parmak Şıklatma</option>
+                                <option value="vurmali">🥁 Vurmalı Çalgı</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="tempo-slider">Tempo (1 Tam Süresi: <span id="tempo-val">2000</span>ms):</label>
+                            <input type="range" id="tempo-slider" min="500" max="4000" step="100" value="2000">
+                        </div>
+                    </div>
+
+                    <div class="controls-bottom">
+                        <div class="note-buttons">
+                            <button class="note-btn btn-tam" data-value="8" data-label="1">1 Ekle</button>
+                            <button class="note-btn btn-yarim" data-value="4" data-label="1/2">1/2 Ekle</button>
+                            <button class="note-btn btn-ceyrek" data-value="2" data-label="1/4">1/4 Ekle</button>
+                            <button class="note-btn btn-sekizlik" data-value="1" data-label="1/8">1/8 Ekle</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="play-btn" class="action-btn play">▶ Oynat</button>
+                            <button id="clear-btn" class="action-btn clear">🗑️ Temizle</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
